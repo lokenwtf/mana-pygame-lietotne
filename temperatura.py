@@ -20,6 +20,11 @@ pygame.display.set_caption("Monētu vācējs v0.2")
 pulkstenis = pygame.time.Clock()
 fonts = pygame.font.SysFont("verdana", 24, bold=True)
 
+bilde = pygame.image.load("tels.png")
+bilde = pygame.transform.scale(bilde, (40, 40))
+skana = pygame.mixer.Sound("moneta.wav")
+
+
 # Spēlētājs un monēta kā taisnstūri: (x, y, platums, augstums)
 
 
@@ -53,6 +58,8 @@ while darbojas:
         punkti += 1
         moneta.x = random.randint(20, PLATUMS - 45)
         moneta.y = random.randint(50, AUGSTUMS - 45)
+        skana.play()
+        
 
     if speletajs.colliderect(skerslis) and punkti > 0:
         punkti -= 1
