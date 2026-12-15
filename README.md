@@ -25,3 +25,6 @@ Licence:
 Izmantoju MIT license, joj gribu lai cilvēki spētu izmantot manu kodu komerciāli un mainīt priekš sevis.
 
 Es ievēroju datu drošību savā programmā ar to, ka mana programma nesavāc un neizmanto spēlētāju datus nekādā veidā.
+
+Atsauces:
+"Picked Coin Echo" no NenadSimic (https://opengameart.org/content/picked-coin-echo) licence CC-BY 3.0.
