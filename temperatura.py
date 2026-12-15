@@ -85,8 +85,8 @@ while darbojas:
     teksts = fonts.render(f"Punkti: {punkti}", True, TEKSTA_KRASA)
     ekrans.blit(teksts, (15, 12))
 
-    norade = mazais_fonts.render("Vadība: bultiņas | Mērķis: 10 p.", True, (200, 200, 200))
-    ekrans.blit(norade, (PLATUMS - 310, 14))
+    norade = mazais_fonts.render("Vadība: bultiņas | Mērķis: 10 p. Ja pieskaries sarkanajam -1 punkts", True, (200, 200, 200))
+    ekrans.blit(norade, (PLATUMS - norade.get_width() - 15, 14))
 
 
     pygame.display.flip()
