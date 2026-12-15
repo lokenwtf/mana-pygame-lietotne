@@ -19,6 +19,7 @@ ekrans = pygame.display.set_mode((PLATUMS, AUGSTUMS))
 pygame.display.set_caption("Monētu vācējs v0.2")
 pulkstenis = pygame.time.Clock()
 fonts = pygame.font.SysFont("verdana", 24, bold=True)
+mazais_fonts = pygame.font.SysFont("verdana", 18)
 
 bilde = pygame.image.load("tels.png")
 bilde = pygame.transform.scale(bilde, (40, 40))
@@ -43,7 +44,7 @@ while darbojas:
 
     # B) Spēlētāja kustība ar bultiņām (un loga robežu pārbaude)
     taustini = pygame.key.get_pressed()
-    if punkti < 2:
+    if punkti < 10:
         if taustini[pygame.K_LEFT] and speletajs.left > 0:
             speletajs.x -= ATRUMS
         if taustini[pygame.K_RIGHT] and speletajs.right < PLATUMS:
@@ -70,19 +71,23 @@ while darbojas:
 
     # D) Zīmēšana uz ekrāna
     ekrans.fill(FONA_KRASA)
-    pygame.draw.rect(ekrans, SPELETAJA_KRASA, speletajs)
+    ekrans.blit(bilde, speletajs)
     pygame.draw.ellipse(ekrans, MONETAS_KRASA, moneta)
     pygame.draw.rect(ekrans, (220,50,50), skerslis)
 
 
     # PARBAUDA VAI IR VAIRAK PAR X PUNKTIEM UN JA IR TAD PARADA KA UZVARA
-    if punkti >= 2:
+    if punkti >= 10:
         uzvara = fonts.render("Tu uzvarēji", True, (255, 215, 0))
         ekrans.blit(uzvara, (PLATUMS // 2 - 90, AUGSTUMS // 2 - 20))
 
 
     teksts = fonts.render(f"Punkti: {punkti}", True, TEKSTA_KRASA)
     ekrans.blit(teksts, (15, 12))
+
+    norade = mazais_fonts.render("Vadība: bultiņas | Mērķis: 10 p.", True, (200, 200, 200))
+    ekrans.blit(norade, (PLATUMS - 310, 14))
+
 
     pygame.display.flip()
     pulkstenis.tick(60)  # 60 kadri sekundē (FPS)
